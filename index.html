@@ -4,80 +4,81 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#0c0908" />
-    <meta name="description" content="Шаманчик VPN — защита, тарифы и игра внутри Telegram." />
-    <title>Шаманчик VPN</title>
+    <meta name="description" content="SHAMANчик VPN — подписка, устройства и SHAMAN RUN внутри Telegram." />
+    <title>SHAMANчик VPN</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preload" href="/assets/concert-stage.jpg" as="image" />
     <link rel="preload" href="/assets/concert-1.png" as="image" />
     <link rel="stylesheet" href="/styles.css" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="/config.js"></script>
   </head>
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <button class="brand" type="button" data-route="home" aria-label="Открыть главную">
-          <span class="brand__logo">Ш</span>
-          <span><strong>Шаманчик VPN</strong><small><i></i> система в норме</small></span>
+        <button class="user-card" type="button" data-route="home" aria-label="Открыть главную">
+          <span class="user-card__avatar" id="user-avatar">Г</span>
+          <span><strong id="user-name">Пользователь</strong><small id="user-id">ID: —</small></span>
         </button>
-        <span class="network-badge">VPN 2.0</span>
+        <span class="system-dot" title="Сервис работает"><i></i> ONLINE</span>
       </header>
 
       <main>
         <section class="page page--active" data-page="home" aria-label="Главное">
-          <section class="concert" aria-label="Концерт Шаманчика">
+          <section class="system-status" aria-live="polite">
+            <i></i><span id="system-status-text">Система в норме — РКН сегодня в хорошем настроении</span>
+          </section>
+
+          <button class="payment-cta" type="button" data-route="plans">
+            <small>СЕЙЧАС НАШАМАНИМ ДОСТУП</small>
+            <strong id="payment-cta-label">Оформить подписку</strong>
+            <span>→</span>
+          </button>
+
+          <section class="concert concert--compact" aria-label="Концерт SHAMANчика">
             <img class="concert__stage" src="/assets/concert-stage.jpg" alt="Концертная сцена" />
             <div class="beam beam--one" aria-hidden="true"></div>
             <div class="beam beam--two" aria-hidden="true"></div>
-            <div class="beam beam--three" aria-hidden="true"></div>
-            <div class="particles" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-            <div class="performer" aria-label="Шаманчик выступает на сцене">
-              <img class="performer__frame performer__frame--1" src="/assets/concert-1.png" alt="" />
+            <div class="performer" aria-label="SHAMANчик выступает на сцене">
+              <img class="performer__frame performer__frame--1" src="/assets/concert-1.png" alt="SHAMANчик" />
               <img class="performer__frame performer__frame--2" src="/assets/concert-2.png" alt="" />
-              <img class="performer__frame performer__frame--3" src="/assets/concert-3.png" alt="" />
-              <img class="performer__frame performer__frame--4" src="/assets/concert-4.png" alt="" />
             </div>
-            <div class="concert__copy">
-              <span>SHAMANCHIK LIVE</span>
-              <h1>Свобода<br /><em>в твоём ритме.</em></h1>
-              <p>Быстрый интернет. Простое подключение.</p>
-            </div>
+            <p class="concert__phrase" id="concert-phrase">Сейчас наШАМАНим</p>
           </section>
 
-          <section class="status-card">
+          <section class="status-card" id="subscription-card">
             <div class="status-card__head">
-              <div><small>АКТИВНАЯ ПОДПИСКА</small><h2>Пробный доступ</h2></div>
-              <span class="status-card__days">1<small>день</small></span>
+              <div><small>ПОДПИСКА</small><h2 id="subscription-title">Не активна</h2></div>
+              <span class="status-card__days" id="subscription-days">0<small>дней</small></span>
             </div>
-            <div class="status-line"><i></i></div>
+            <p class="card-copy" id="subscription-copy">Шаман готов, но без тарифа далеко не уедет.</p>
             <div class="status-card__foot">
-              <span><i></i> Защита готова</span>
+              <span><i id="subscription-indicator"></i><b id="subscription-until">Тариф не выбран</b></span>
               <button type="button" data-route="plans">Продлить</button>
             </div>
           </section>
 
           <section class="section-block">
-            <div class="section-title"><div><small>ВАША СЕТЬ</small><h2>Устройства</h2></div><span>0 / 5</span></div>
-            <div class="device-grid">
-              <article><span>▯</span><div><strong>Телефон</strong><small>Не подключён</small></div></article>
-              <article><span>▰</span><div><strong>Компьютер</strong><small>Не подключён</small></div></article>
+            <div class="section-title"><div><small>ВАША СЕТЬ</small><h2>Устройства</h2></div><span id="device-count">0 / 5</span></div>
+            <div class="device-list" id="device-list">
+              <p class="empty-state">Подключённых устройств пока нет.</p>
             </div>
             <button class="main-button" id="connect-device" type="button">＋ Подключить устройство</button>
           </section>
 
           <section class="mini-banner" data-route="game" role="button" tabindex="0">
-            <div><small>ШАМАН RUN</small><strong>Играй и получай бонусы</strong></div>
-            <span>Играть →</span>
+            <div class="mini-banner__runner"><img src="/game/sprites/runner-1.png" alt="" /></div>
+            <div><small>SHAMAN RUN</small><strong>Беги быстрее блокировок</strong><span>Играть и попасть в ТОП‑15</span></div>
+            <b>→</b>
           </section>
         </section>
 
-        <section class="page" data-page="game" aria-label="Наша игра">
+        <section class="page" data-page="game" aria-label="SHAMAN RUN">
           <header class="page-heading">
-            <span>НАША ИГРА</span>
-            <h1>Шаман Run</h1>
-            <p>Перепрыгивайте препятствия и открывайте награды.</p>
+            <span>SHAMAN RUN</span>
+            <h1>Беги быстрее блокировок</h1>
+            <p>Тапайте по экрану, чтобы перепрыгивать препятствия.</p>
           </header>
 
           <section class="game-machine" id="game-machine">
@@ -86,10 +87,10 @@
               <div><small>РЕКОРД</small><strong id="game-best">0000</strong></div>
               <div class="game-phase"><i id="game-phase-icon">☀</i><span id="game-phase-label">День</span></div>
             </div>
-            <canvas id="game-canvas" width="720" height="420" tabindex="0" aria-label="Игра Шаман Run"></canvas>
+            <canvas id="game-canvas" width="720" height="420" tabindex="0" aria-label="Игра SHAMAN RUN"></canvas>
             <div class="game-overlay" id="game-overlay">
-              <span id="game-overlay-kicker">ГОТОВЫ?</span>
-              <h2 id="game-overlay-title">Поймай свой ритм</h2>
+              <span id="game-overlay-kicker">ОРЁЛ ПОДТВЕРДИЛ СТАРТ</span>
+              <h2 id="game-overlay-title">Сейчас наШАМАНим</h2>
               <p id="game-overlay-text">Тапайте по экрану, чтобы перепрыгивать препятствия.</p>
               <button type="button" id="game-start">Начать забег</button>
               <button class="game-claim" type="button" id="game-claim" hidden>Забрать награду</button>
@@ -106,50 +107,64 @@
               <article data-reward-step="300"><span>300</span><strong>+3 дня</strong><small>доступа</small></article>
             </div>
           </section>
+
+          <section class="leaderboard-card">
+            <div class="section-title"><div><small>ОБЩИЙ РЕЙТИНГ</small><h2>🏆 ТОП‑15</h2></div><button id="leaderboard-refresh" type="button">Обновить</button></div>
+            <ol class="leaderboard" id="leaderboard"><li class="empty-state">Сыграйте первый забег.</li></ol>
+            <p class="own-place" id="own-place">Ваш результат появится после заезда.</p>
+          </section>
         </section>
 
         <section class="page" data-page="plans" aria-label="Тарифы">
           <header class="page-heading">
             <span>ТАРИФЫ</span>
-            <h1>Выберите свой ритм</h1>
-            <p>Оплата проходит безопасно внутри Telegram.</p>
+            <h1>Выберите свой маршрут</h1>
+            <p>Цена в Telegram Stars появится только после выбора этого способа оплаты.</p>
           </header>
 
           <div class="plans">
             <article class="plan">
-              <div><small>БЫСТРЫЙ СТАРТ</small><h2>1 месяц</h2><p>Все локации · до 5 устройств</p></div>
-              <div class="plan__price"><strong>299 ₽</strong><small>299 ⭐</small></div>
-              <button type="button" data-buy="m1">Выбрать</button>
+              <div><small>БЫСТРЫЙ СТАРТ</small><h2>1 месяц</h2><p>Для первого выхода за пределы</p></div>
+              <div class="plan__price"><strong>299 ₽</strong></div>
+              <button type="button" data-buy="m1" data-title="1 месяц" data-rubles="299" data-stars="199">Выбрать</button>
             </article>
             <article class="plan plan--popular">
               <span class="plan__tag">ПОПУЛЯРНЫЙ</span>
-              <div><small>ВЫГОДНЫЙ</small><h2>3 месяца</h2><p>Все локации · до 5 устройств</p></div>
-              <div class="plan__price"><strong>799 ₽</strong><small>699 ⭐</small></div>
-              <button type="button" data-buy="m3">Выбрать</button>
+              <div><small>ОПТИМАЛЬНЫЙ</small><h2>3 месяца</h2><p>Оптимальный маршрут</p></div>
+              <div class="plan__price"><strong>699 ₽</strong></div>
+              <button type="button" data-buy="m3" data-title="3 месяца" data-rubles="699" data-stars="399">Выбрать</button>
             </article>
             <article class="plan">
-              <div><small>МАКСИМУМ</small><h2>1 год</h2><p>Все локации · до 5 устройств</p></div>
-              <div class="plan__price"><strong>2 490 ₽</strong><small>1 990 ⭐</small></div>
-              <button type="button" data-buy="y1">Выбрать</button>
+              <div><small>МАКСИМУМ</small><h2>12 месяцев</h2><p>Связь как у президента круглый год</p></div>
+              <div class="plan__price"><strong>1 990 ₽</strong></div>
+              <button type="button" data-buy="y1" data-title="12 месяцев" data-rubles="1990" data-stars="1199">Выбрать</button>
             </article>
           </div>
-
-          <section class="safe-payment"><span>◆</span><div><strong>Безопасная оплата</strong><small>Счёт появится в чате с ботом</small></div></section>
+          <section class="safe-payment"><span>◆</span><div><strong>Безопасная оплата</strong><small>Выберите способ на следующем экране</small></div></section>
         </section>
       </main>
 
       <nav class="bottom-nav" aria-label="Основная навигация">
-        <button class="nav-item nav-item--active" type="button" data-route="home">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9H3zM9 21v-7h6v7" /></svg><span>Главное</span>
-        </button>
-        <button class="nav-item nav-item--game" type="button" data-route="game">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10l3 3v7a2 2 0 0 1-2 2l-3-3H9l-3 3a2 2 0 0 1-2-2v-7zM8 12v4M6 14h4M15 13h.01M18 15h.01" /></svg><span>Наша игра</span>
-        </button>
-        <button class="nav-item" type="button" data-route="plans">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M8 15h4" /></svg><span>Тарифы</span>
-        </button>
+        <button class="nav-item nav-item--active" type="button" data-route="home"><span>⌂</span><b>Главное</b></button>
+        <button class="nav-item nav-item--game" type="button" data-route="game"><span>▶</span><b>SHAMAN RUN</b></button>
+        <button class="nav-item" type="button" data-route="plans"><span>◆</span><b>Тарифы</b></button>
       </nav>
     </div>
+
+    <section class="payment-sheet" id="payment-sheet" hidden aria-modal="true" role="dialog">
+      <div class="payment-sheet__card">
+        <button class="payment-sheet__close" id="payment-close" type="button" aria-label="Закрыть">×</button>
+        <small>ВЫ ВЫБРАЛИ</small>
+        <h2 id="payment-title">1 месяц — 299 ₽</h2>
+        <p>Выберите способ оплаты:</p>
+        <div class="payment-methods">
+          <button type="button" data-payment="sbp">СБП</button>
+          <button type="button" data-payment="card">Банковская карта</button>
+          <button type="button" data-payment="crypto">Криптовалюта</button>
+          <button type="button" data-payment="stars">Telegram Stars <span id="payment-stars"></span></button>
+        </div>
+      </div>
+    </section>
 
     <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><p>Готово</p></div>
     <script src="/app.js" defer></script>

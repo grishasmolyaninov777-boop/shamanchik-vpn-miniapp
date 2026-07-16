@@ -17,6 +17,9 @@
   const rewardFill = document.getElementById("reward-progress-fill");
   const rewardLabel = document.getElementById("reward-progress-label");
   const rewardSteps = [...document.querySelectorAll("[data-reward-step]")];
+  const leaderboardElement = document.getElementById("leaderboard");
+  const ownPlaceElement = document.getElementById("own-place");
+  const leaderboardRefresh = document.getElementById("leaderboard-refresh");
 
   const WIDTH = 720;
   const HEIGHT = 420;
@@ -28,6 +31,25 @@
     { score: 50, key: "discount5", title: "Скидка 5%", botText: "скидка 5%" },
     { score: 150, key: "day1", title: "1 день подписки", botText: "1 день подписки" },
     { score: 300, key: "days3", title: "3 дня подписки", botText: "3 дня подписки" },
+  ];
+  const START_PHRASES = [
+    "Сейчас наШАМАНим",
+    "Беги быстрее блокировок",
+    "Орёл подтвердил старт",
+    "Катюша дала зелёный свет",
+    "Шаман выходит в город",
+  ];
+  const LOSE_PHRASES = [
+    "РКН оказался быстрее",
+    "Орёл временно потерял маршрут",
+    "Шаман устал, но не сдался",
+    "Соединение пало смертью храбрых",
+  ];
+  const RECORD_PHRASES = [
+    "Интернет снова работает как в легендах",
+    "Орёл гордится тобой",
+    "РКН такого не ожидал",
+    "Ты обогнал блокировки",
   ];
 
   const assetSources = {
@@ -134,6 +156,7 @@
     overlay.classList.add("game-overlay--hidden");
     tapHint.classList.remove("game-tap-hint--hidden");
     claimButton.hidden = true;
+    tapHint.textContent = START_PHRASES[Math.floor(Math.random() * START_PHRASES.length)];
     canvas.focus({ preventScroll: true });
     haptic("medium");
   }
@@ -208,14 +231,76 @@
     bestElement.textContent = padScore(state.best);
     overlayKicker.textContent = isRecord ? "НОВЫЙ РЕКОРД" : "ЗАБЕГ ЗАВЕРШЁН";
     overlayTitle.textContent = `${state.score} очков`;
+    const phrasePool = isRecord ? RECORD_PHRASES : LOSE_PHRASES;
+    const gamePhrase = phrasePool[Math.floor(Math.random() * phrasePool.length)];
     overlayText.textContent = state.reward
-      ? `Вы открыли награду «${state.reward.title}». Отправьте результат боту.`
-      : `До первой награды осталось ${Math.max(0, 50 - state.score)} очков. Ещё один забег?`;
+      ? `${gamePhrase}. Открыта награда «${state.reward.title}».`
+      : `${gamePhrase}. До первой награды осталось ${Math.max(0, 50 - state.score)} очков.`;
     startButton.textContent = "Ещё раз";
     claimButton.hidden = !state.reward || localStorage.getItem(`shaman-claimed-${state.reward.key}`) === "true";
     overlay.classList.remove("game-overlay--hidden");
     tapHint.classList.add("game-tap-hint--hidden");
     window.ShamaApp?.telegram?.HapticFeedback?.notificationOccurred?.(isRecord ? "success" : "error");
+    submitScore(state.score);
+  }
+
+  function leaderboardAvatar(user) {
+    const avatar = document.createElement("span");
+    avatar.className = "leaderboard__avatar";
+    avatar.textContent = (user.full_name?.trim()?.[0] || "Ш").toUpperCase();
+    if (user.photo_url) {
+      avatar.style.backgroundImage = `url("${String(user.photo_url).replace(/["\\]/g, "")}")`;
+      avatar.textContent = "";
+    }
+    return avatar;
+  }
+
+  function renderLeaderboard(data) {
+    if (!leaderboardElement || !data) return;
+    leaderboardElement.replaceChildren();
+    if (!data.items?.length) {
+      const empty = document.createElement("li");
+      empty.className = "empty-state";
+      empty.textContent = "Рейтинг пока пуст. Станьте первым.";
+      leaderboardElement.append(empty);
+    } else {
+      data.items.forEach((user) => {
+        const item = document.createElement("li");
+        const name = document.createElement("span");
+        const score = document.createElement("strong");
+        name.className = "leaderboard__name";
+        score.className = "leaderboard__score";
+        name.textContent = user.full_name;
+        score.textContent = Number(user.best_score).toLocaleString("ru-RU");
+        item.append(leaderboardAvatar(user), name, score);
+        leaderboardElement.append(item);
+      });
+    }
+    ownPlaceElement.textContent = data.own_place
+      ? `Ваш результат: ${data.own_place} место — ${Number(data.own_best_score).toLocaleString("ru-RU")} очков`
+      : "Ваш результат появится после заезда.";
+  }
+
+  async function loadLeaderboard() {
+    if (!window.ShamaApp?.apiBase) return;
+    try {
+      renderLeaderboard(await window.ShamaApp.api("/api/v1/game/leaderboard"));
+    } catch {
+      ownPlaceElement.textContent = "Рейтинг обновится после подключения сервера.";
+    }
+  }
+
+  async function submitScore(score) {
+    if (!window.ShamaApp?.apiBase) return;
+    try {
+      const data = await window.ShamaApp.api("/api/v1/game/scores", {
+        method: "POST",
+        body: JSON.stringify({ score }),
+      });
+      renderLeaderboard(data);
+    } catch {
+      notify("Результат сохранится после подключения сервера");
+    }
   }
 
   function claimReward() {
@@ -418,6 +503,7 @@
       draw();
       if (!state.frameId) state.frameId = requestAnimationFrame(frame);
     });
+    loadLeaderboard();
   }
 
   startButton.addEventListener("click", (event) => {
@@ -428,6 +514,7 @@
     event.stopPropagation();
     claimReward();
   });
+  leaderboardRefresh?.addEventListener("click", loadLeaderboard);
   canvas.addEventListener("pointerdown", () => {
     if (state.mode === "running") jump();
     else startGame();
