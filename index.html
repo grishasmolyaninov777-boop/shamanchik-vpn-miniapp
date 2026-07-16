@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0c0908" />
+    <meta name="description" content="Шаманчик VPN — защита, тарифы и игра внутри Telegram." />
+    <title>Шаманчик VPN</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/assets/concert-stage.jpg" as="image" />
+    <link rel="preload" href="/assets/concert-1.png" as="image" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" type="button" data-route="home" aria-label="Открыть главную">
+          <span class="brand__logo">Ш</span>
+          <span><strong>Шаманчик VPN</strong><small><i></i> система в норме</small></span>
+        </button>
+        <span class="network-badge">VPN 2.0</span>
+      </header>
+
+      <main>
+        <section class="page page--active" data-page="home" aria-label="Главное">
+          <section class="concert" aria-label="Концерт Шаманчика">
+            <img class="concert__stage" src="/assets/concert-stage.jpg" alt="Концертная сцена" />
+            <div class="beam beam--one" aria-hidden="true"></div>
+            <div class="beam beam--two" aria-hidden="true"></div>
+            <div class="beam beam--three" aria-hidden="true"></div>
+            <div class="particles" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="performer" aria-label="Шаманчик выступает на сцене">
+              <img class="performer__frame performer__frame--1" src="/assets/concert-1.png" alt="" />
+              <img class="performer__frame performer__frame--2" src="/assets/concert-2.png" alt="" />
+              <img class="performer__frame performer__frame--3" src="/assets/concert-3.png" alt="" />
+              <img class="performer__frame performer__frame--4" src="/assets/concert-4.png" alt="" />
+            </div>
+            <div class="concert__copy">
+              <span>SHAMANCHIK LIVE</span>
+              <h1>Свобода<br /><em>в твоём ритме.</em></h1>
+              <p>Быстрый интернет. Простое подключение.</p>
+            </div>
+          </section>
+
+          <section class="status-card">
+            <div class="status-card__head">
+              <div><small>АКТИВНАЯ ПОДПИСКА</small><h2>Пробный доступ</h2></div>
+              <span class="status-card__days">1<small>день</small></span>
+            </div>
+            <div class="status-line"><i></i></div>
+            <div class="status-card__foot">
+              <span><i></i> Защита готова</span>
+              <button type="button" data-route="plans">Продлить</button>
+            </div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-title"><div><small>ВАША СЕТЬ</small><h2>Устройства</h2></div><span>0 / 5</span></div>
+            <div class="device-grid">
+              <article><span>▯</span><div><strong>Телефон</strong><small>Не подключён</small></div></article>
+              <article><span>▰</span><div><strong>Компьютер</strong><small>Не подключён</small></div></article>
+            </div>
+            <button class="main-button" id="connect-device" type="button">＋ Подключить устройство</button>
+          </section>
+
+          <section class="mini-banner" data-route="game" role="button" tabindex="0">
+            <div><small>ШАМАН RUN</small><strong>Играй и получай бонусы</strong></div>
+            <span>Играть →</span>
+          </section>
+        </section>
+
+        <section class="page" data-page="game" aria-label="Наша игра">
+          <header class="page-heading">
+            <span>НАША ИГРА</span>
+            <h1>Шаман Run</h1>
+            <p>Перепрыгивайте препятствия и открывайте награды.</p>
+          </header>
+
+          <section class="game-machine" id="game-machine">
+            <div class="game-hud">
+              <div><small>СЧЁТ</small><strong id="game-score">0000</strong></div>
+              <div><small>РЕКОРД</small><strong id="game-best">0000</strong></div>
+              <div class="game-phase"><i id="game-phase-icon">☀</i><span id="game-phase-label">День</span></div>
+            </div>
+            <canvas id="game-canvas" width="720" height="420" tabindex="0" aria-label="Игра Шаман Run"></canvas>
+            <div class="game-overlay" id="game-overlay">
+              <span id="game-overlay-kicker">ГОТОВЫ?</span>
+              <h2 id="game-overlay-title">Поймай свой ритм</h2>
+              <p id="game-overlay-text">Тапайте по экрану, чтобы перепрыгивать препятствия.</p>
+              <button type="button" id="game-start">Начать забег</button>
+              <button class="game-claim" type="button" id="game-claim" hidden>Забрать награду</button>
+            </div>
+            <div class="game-tap-hint" id="game-tap-hint">↑ ТАП = ПРЫЖОК</div>
+          </section>
+
+          <section class="reward-card">
+            <div class="reward-card__head"><div><small>ПУТЬ К НАГРАДЕ</small><h2>Ваш прогресс</h2></div><span id="reward-progress-label">0 / 50</span></div>
+            <div class="reward-line"><i id="reward-progress-fill"></i></div>
+            <div class="reward-steps">
+              <article data-reward-step="50"><span>50</span><strong>−5%</strong><small>скидка</small></article>
+              <article data-reward-step="150"><span>150</span><strong>+1 день</strong><small>доступа</small></article>
+              <article data-reward-step="300"><span>300</span><strong>+3 дня</strong><small>доступа</small></article>
+            </div>
+          </section>
+        </section>
+
+        <section class="page" data-page="plans" aria-label="Тарифы">
+          <header class="page-heading">
+            <span>ТАРИФЫ</span>
+            <h1>Выберите свой ритм</h1>
+            <p>Оплата проходит безопасно внутри Telegram.</p>
+          </header>
+
+          <div class="plans">
+            <article class="plan">
+              <div><small>БЫСТРЫЙ СТАРТ</small><h2>1 месяц</h2><p>Все локации · до 5 устройств</p></div>
+              <div class="plan__price"><strong>299 ₽</strong><small>299 ⭐</small></div>
+              <button type="button" data-buy="m1">Выбрать</button>
+            </article>
+            <article class="plan plan--popular">
+              <span class="plan__tag">ПОПУЛЯРНЫЙ</span>
+              <div><small>ВЫГОДНЫЙ</small><h2>3 месяца</h2><p>Все локации · до 5 устройств</p></div>
+              <div class="plan__price"><strong>799 ₽</strong><small>699 ⭐</small></div>
+              <button type="button" data-buy="m3">Выбрать</button>
+            </article>
+            <article class="plan">
+              <div><small>МАКСИМУМ</small><h2>1 год</h2><p>Все локации · до 5 устройств</p></div>
+              <div class="plan__price"><strong>2 490 ₽</strong><small>1 990 ⭐</small></div>
+              <button type="button" data-buy="y1">Выбрать</button>
+            </article>
+          </div>
+
+          <section class="safe-payment"><span>◆</span><div><strong>Безопасная оплата</strong><small>Счёт появится в чате с ботом</small></div></section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Основная навигация">
+        <button class="nav-item nav-item--active" type="button" data-route="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9H3zM9 21v-7h6v7" /></svg><span>Главное</span>
+        </button>
+        <button class="nav-item nav-item--game" type="button" data-route="game">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10l3 3v7a2 2 0 0 1-2 2l-3-3H9l-3 3a2 2 0 0 1-2-2v-7zM8 12v4M6 14h4M15 13h.01M18 15h.01" /></svg><span>Наша игра</span>
+        </button>
+        <button class="nav-item" type="button" data-route="plans">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M8 15h4" /></svg><span>Тарифы</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><p>Готово</p></div>
+    <script src="/app.js" defer></script>
+    <script src="/game.js" defer></script>
+  </body>
+</html>

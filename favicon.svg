@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#302723"/><stop offset="1" stop-color="#0c0b0b"/></linearGradient></defs>
+  <rect width="64" height="64" rx="19" fill="url(#g)"/>
+  <rect x="1" y="1" width="62" height="62" rx="18" fill="none" stroke="#e7c385" stroke-opacity=".34"/>
+  <text x="32" y="43" text-anchor="middle" fill="#e7c385" font-family="Georgia,serif" font-size="35" font-weight="700">Ш</text>
+</svg>
+
