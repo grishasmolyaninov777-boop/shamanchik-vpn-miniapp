@@ -53,16 +53,16 @@
   ];
 
   const assetSources = {
-    day: "/game/day.webp",
-    night: "/game/night.webp",
-    runner1: "/game/sprites/runner-1.png",
-    runner2: "/game/sprites/runner-2.png",
-    jumper: "/game/sprites/jumper.png",
-    totem: "/game/sprites/totem.png",
-    crystal: "/game/sprites/crystal.png",
-    rabbit: "/game/sprites/rabbit.png",
-    bird: "/game/sprites/bird.png",
-    rocket: "/game/sprites/rocket.png",
+    day: "./game/day.webp",
+    night: "./game/night.webp",
+    runner1: "./game/sprites/runner-1.png",
+    runner2: "./game/sprites/runner-2.png",
+    jumper: "./game/sprites/jumper.png",
+    totem: "./game/sprites/totem.png",
+    crystal: "./game/sprites/crystal.png",
+    rabbit: "./game/sprites/rabbit.png",
+    bird: "./game/sprites/bird.png",
+    rocket: "./game/sprites/rocket.png",
   };
 
   const assets = {};

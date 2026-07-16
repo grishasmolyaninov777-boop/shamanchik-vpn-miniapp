@@ -6,13 +6,13 @@
     <meta name="theme-color" content="#0c0908" />
     <meta name="description" content="SHAMANчик VPN — подписка, устройства и SHAMAN RUN внутри Telegram." />
     <title>SHAMANчик VPN</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="preload" href="/assets/concert-stage.jpg" as="image" />
-    <link rel="preload" href="/assets/concert-1.png" as="image" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preload" href="./assets/concert-stage.jpg" as="image" />
+    <link rel="preload" href="./assets/concert-1.png" as="image" />
+    <link rel="stylesheet" href="./styles.css" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="/config.js"></script>
+    <script src="./config.js"></script>
   </head>
   <body>
     <div class="app-shell">
@@ -37,12 +37,12 @@
           </button>
 
           <section class="concert concert--compact" aria-label="Концерт SHAMANчика">
-            <img class="concert__stage" src="/assets/concert-stage.jpg" alt="Концертная сцена" />
+            <img class="concert__stage" src="./assets/concert-stage.jpg" alt="Концертная сцена" />
             <div class="beam beam--one" aria-hidden="true"></div>
             <div class="beam beam--two" aria-hidden="true"></div>
             <div class="performer" aria-label="SHAMANчик выступает на сцене">
-              <img class="performer__frame performer__frame--1" src="/assets/concert-1.png" alt="SHAMANчик" />
-              <img class="performer__frame performer__frame--2" src="/assets/concert-2.png" alt="" />
+              <img class="performer__frame performer__frame--1" src="./assets/concert-1.png" alt="SHAMANчик" />
+              <img class="performer__frame performer__frame--2" src="./assets/concert-2.png" alt="" />
             </div>
             <p class="concert__phrase" id="concert-phrase">Сейчас наШАМАНим</p>
           </section>
@@ -68,7 +68,7 @@
           </section>
 
           <section class="mini-banner" data-route="game" role="button" tabindex="0">
-            <div class="mini-banner__runner"><img src="/game/sprites/runner-1.png" alt="" /></div>
+            <div class="mini-banner__runner"><img src="./game/sprites/runner-1.png" alt="" /></div>
             <div><small>SHAMAN RUN</small><strong>Беги быстрее блокировок</strong><span>Играть и попасть в ТОП‑15</span></div>
             <b>→</b>
           </section>
@@ -167,7 +167,7 @@
     </section>
 
     <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><p>Готово</p></div>
-    <script src="/app.js" defer></script>
-    <script src="/game.js" defer></script>
+    <script src="./app.js" defer></script>
+    <script src="./game.js" defer></script>
   </body>
 </html>
